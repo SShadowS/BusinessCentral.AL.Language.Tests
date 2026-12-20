@@ -12,12 +12,14 @@
 //   combinations of facts that no cell has measured together: each fact alone is measured in FieldRelationFieldNo*.al of this folder (corpus
 //   pull requests 2274, 2287, 2291 and 2324).
 // Each test reads one field with Record.Get on the Field table and gives RelationTableNo/RelationFieldNo; "no row": Get found none.
-// PREDICTED, not measured yet; the expected values are the predictions: the related table and 0, and, where this app's modify() adds a relation
+// Measured: the CI run of this file's tests passed every cell on BC 27.5, 28.5 and 29.0; the expected values are the readings: the related table and 0, and, where this app's modify() adds a relation
 //   to a field that has one, the base relation's table and 0. No cell here is conditional (the siblings read 0/0 for those).
 // Cells (81), by the name of the test FieldTable_<Group>_<Cell>:
 //   OtherState    a related table of another app than the source that is temporary or ObsoleteState = Pending (XApp A), plain and with one
 //                 const where(); an Internal one (XApp B) in the only cross-app shape that compiles: XApp B's table extension of XApp A's table
-//                 relates to B's own Internal table. Ground: the same states within one app (2287).
+//                 relates to B's own Internal table. Ground: the same states within one app (2287). The Internal cell is the step of
+//                 FieldTable_Owner_Internal in FieldRelationFieldNoOwnersAndMoves.al (corpus pull request 2372), where this app is the
+//                 extending app; the extending app decides the step's result, so both cells are kept.
 //   FieldState    a field with Enabled = false or ObsoleteState = Pending with a const where(), onto this app and onto XApp A, and plain onto
 //                 XApp A. Ground: the states without a where() within one app (2287).
 //   Length        Code[10], Code[2048] and Text[100] onto XApp A's Code[20] key, plain and with a const where(). Ground: the lengths within one
@@ -575,7 +577,7 @@ codeunit 88351 "MD RelFam Tests"
             Observer.Observe(Cell, 'no row');
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Temporary" (XApp A, TableType = Temporary). Predicted: 79963/0.
+    // Code[20], TableRelation = "MD RelFam XA Temporary" (XApp A, TableType = Temporary). Measured: 79963/0.
     [Test]
     procedure FieldTable_OtherState_TemporaryPlain()
     var
@@ -586,7 +588,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Temporary" where(F1 = const('A')) (XApp A, TableType = Temporary). Predicted: 79963/0.
+    // Code[20], TableRelation = "MD RelFam XA Temporary" where(F1 = const('A')) (XApp A, TableType = Temporary). Measured: 79963/0.
     [Test]
     procedure FieldTable_OtherState_TemporaryWhere()
     var
@@ -597,7 +599,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Pending" (XApp A, ObsoleteState = Pending). Predicted: 79964/0.
+    // Code[20], TableRelation = "MD RelFam XA Pending" (XApp A, ObsoleteState = Pending). Measured: 79964/0.
     [Test]
     procedure FieldTable_OtherState_PendingPlain()
     var
@@ -608,7 +610,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Pending" where(F1 = const('A')) (XApp A, ObsoleteState = Pending). Predicted: 79964/0.
+    // Code[20], TableRelation = "MD RelFam XA Pending" where(F1 = const('A')) (XApp A, ObsoleteState = Pending). Measured: 79964/0.
     [Test]
     procedure FieldTable_OtherState_PendingWhere()
     var
@@ -619,7 +621,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XB Internal" (XApp B, Access = Internal); a field of XApp B's table extension of "MD RelFam XA Host" (XApp A). Predicted: 79968/0.
+    // Code[20], TableRelation = "MD RelFam XB Internal" (XApp B, Access = Internal); a field of XApp B's table extension of "MD RelFam XA Host" (XApp A). Measured: 79968/0.
     [Test]
     procedure FieldTable_OtherState_InternalPlain()
     var
@@ -630,7 +632,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XB Internal" where(F1 = const('A')) (XApp B, Access = Internal); a field of XApp B's table extension of "MD RelFam XA Host" (XApp A). Predicted: 79968/0.
+    // Code[20], TableRelation = "MD RelFam XB Internal" where(F1 = const('A')) (XApp B, Access = Internal); a field of XApp B's table extension of "MD RelFam XA Host" (XApp A). Measured: 79968/0.
     [Test]
     procedure FieldTable_OtherState_InternalWhere()
     var
@@ -641,7 +643,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], Enabled = false, TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20], Enabled = false, TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_FieldState_DisabledOwnWhere()
     var
@@ -652,7 +654,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], Enabled = false, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20], Enabled = false, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FieldState_DisabledOtherWhere()
     var
@@ -663,7 +665,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], Enabled = false, TableRelation = "MD RelFam XA Target" (XApp A). Predicted: 79962/0.
+    // Code[20], Enabled = false, TableRelation = "MD RelFam XA Target" (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FieldState_DisabledOther()
     var
@@ -674,7 +676,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_FieldState_PendingOwnWhere()
     var
@@ -685,7 +687,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FieldState_PendingOtherWhere()
     var
@@ -696,7 +698,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam XA Target" (XApp A). Predicted: 79962/0.
+    // Code[20], ObsoleteState = Pending, TableRelation = "MD RelFam XA Target" (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FieldState_PendingOther()
     var
@@ -707,7 +709,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Predicted: 79962/0.
+    // Code[10], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Code10()
     var
@@ -718,7 +720,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Predicted: 79962/0.
+    // Code[10], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Code10Where()
     var
@@ -729,7 +731,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Predicted: 79962/0.
+    // Code[2048], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Code2048()
     var
@@ -740,7 +742,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Predicted: 79962/0.
+    // Code[2048], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Code2048Where()
     var
@@ -751,7 +753,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Predicted: 79962/0.
+    // Text[100], TableRelation = "MD RelFam XA Target" (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Text100()
     var
@@ -762,7 +764,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Predicted: 79962/0.
+    // Text[100], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A, key Code[20]). Measured: 79962/0.
     [Test]
     procedure FieldTable_Length_Text100Where()
     var
@@ -773,7 +775,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FlowFilter_WhereConst()
     var
@@ -784,7 +786,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = filter('A*')) (XApp A). Predicted: 79962/0.
+    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = filter('A*')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FlowFilter_WhereFilter()
     var
@@ -795,7 +797,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = field(G1)) (XApp A). Predicted: 79962/0.
+    // Code[20] FlowFilter, TableRelation = "MD RelFam XA Target" where(F1 = field(G1)) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_FlowFilter_WhereField()
     var
@@ -806,7 +808,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10], TableRelation = "MD RelFam Target" where(Name = filter('<>''')) (this app). Predicted: 88340/0.
+    // Code[10], TableRelation = "MD RelFam Target" where(Name = filter('<>''')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_UnreadWhere_OwnCode10()
     var
@@ -817,7 +819,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(Name = filter('<>''')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(Name = filter('<>''')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_UnreadWhere_OwnCode20()
     var
@@ -828,7 +830,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10], TableRelation = "MD RelFam XA Target" where(Name = filter('<>''')) (XApp A). Predicted: 79962/0.
+    // Code[10], TableRelation = "MD RelFam XA Target" where(Name = filter('<>''')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_UnreadWhere_OtherCode10()
     var
@@ -839,7 +841,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(Name = filter('<>''')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(Name = filter('<>''')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_UnreadWhere_OtherCode20()
     var
@@ -850,7 +852,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Const1()
     var
@@ -861,7 +863,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A'), F2 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A'), F2 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Const2()
     var
@@ -872,7 +874,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A'), F2 = const('A'), F3 = const('A'), F4 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = const('A'), F2 = const('A'), F3 = const('A'), F4 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Const4()
     var
@@ -883,7 +885,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Filter1()
     var
@@ -894,7 +896,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*'), F2 = filter('A*')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*'), F2 = filter('A*')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Filter2()
     var
@@ -905,7 +907,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*'), F2 = filter('A*'), F3 = filter('A*'), F4 = filter('A*')) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = filter('A*'), F2 = filter('A*'), F3 = filter('A*'), F4 = filter('A*')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Filter4()
     var
@@ -916,7 +918,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1)) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1)) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Field1()
     var
@@ -927,7 +929,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1), F2 = field(G2)) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1), F2 = field(G2)) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Field2()
     var
@@ -938,7 +940,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1), F2 = field(G2), F3 = field(G3), F4 = field(G4)) (this app). Predicted: 88340/0.
+    // Code[20], TableRelation = "MD RelFam Target" where(F1 = field(G1), F2 = field(G2), F3 = field(G3), F4 = field(G4)) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_WhereOwn_Field4()
     var
@@ -949,7 +951,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Const1()
     var
@@ -960,7 +962,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A'), F2 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A'), F2 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Const2()
     var
@@ -971,7 +973,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A'), F2 = const('A'), F3 = const('A'), F4 = const('A')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = const('A'), F2 = const('A'), F3 = const('A'), F4 = const('A')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Const4()
     var
@@ -982,7 +984,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Filter1()
     var
@@ -993,7 +995,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*'), F2 = filter('A*')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*'), F2 = filter('A*')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Filter2()
     var
@@ -1004,7 +1006,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*'), F2 = filter('A*'), F3 = filter('A*'), F4 = filter('A*')) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = filter('A*'), F2 = filter('A*'), F3 = filter('A*'), F4 = filter('A*')) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Filter4()
     var
@@ -1015,7 +1017,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1)) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1)) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Field1()
     var
@@ -1026,7 +1028,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1), F2 = field(G2)) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1), F2 = field(G2)) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Field2()
     var
@@ -1037,7 +1039,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1), F2 = field(G2), F3 = field(G3), F4 = field(G4)) (XApp A). Predicted: 79962/0.
+    // Code[20], TableRelation = "MD RelFam XA Target" where(F1 = field(G1), F2 = field(G2), F3 = field(G3), F4 = field(G4)) (XApp A). Measured: 79962/0.
     [Test]
     procedure FieldTable_WhereOther_Field4()
     var
@@ -1048,7 +1050,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Code[20], Integer), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] key field of source key (Code[20], Integer), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_CI_InKeyOne()
     var
@@ -1059,7 +1061,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Code[20], Integer), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] outside source key (Code[20], Integer), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_CI_OutOfKeyOne()
     var
@@ -1070,7 +1072,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Code[20], Integer), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] key field of source key (Code[20], Integer), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_CI_InKeyTwo()
     var
@@ -1081,7 +1083,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Code[20], Integer), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] outside source key (Code[20], Integer), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_CI_OutOfKeyTwo()
     var
@@ -1092,7 +1094,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] key field of source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_CI_InKeyOneNB()
     var
@@ -1103,7 +1105,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] outside source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_CI_OutOfKeyOneNB()
     var
@@ -1114,7 +1116,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] key field of source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_CI_InKeyTwoNB()
     var
@@ -1125,7 +1127,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] outside source key (Code[20], Integer), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_CI_OutOfKeyTwoNB()
     var
@@ -1136,7 +1138,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Integer, Code[20]), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] key field of source key (Integer, Code[20]), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_IC_InKeyOne()
     var
@@ -1147,7 +1149,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Integer, Code[20]), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] outside source key (Integer, Code[20]), TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_IC_OutOfKeyOne()
     var
@@ -1158,7 +1160,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Integer, Code[20]), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] key field of source key (Integer, Code[20]), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_IC_InKeyTwo()
     var
@@ -1169,7 +1171,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Integer, Code[20]), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] outside source key (Integer, Code[20]), TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_IC_OutOfKeyTwo()
     var
@@ -1180,7 +1182,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] key field of source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_IC_InKeyOneNB()
     var
@@ -1191,7 +1193,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Predicted: 79962/0.
+    // Code[20] outside source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Target" (XApp A, one key field). Measured: 79962/0.
     [Test]
     procedure FieldTable_KeyShape_IC_OutOfKeyOneNB()
     var
@@ -1202,7 +1204,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] key field of source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] key field of source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_IC_InKeyTwoNB()
     var
@@ -1213,7 +1215,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] outside source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Predicted: 79965/0.
+    // Code[20] outside source key (Integer, Code[20]), NotBlank = true, TableRelation = "MD RelFam XA Two Keys" (XApp A, key (Code[20], Integer)). Measured: 79965/0.
     [Test]
     procedure FieldTable_KeyShape_IC_OutOfKeyTwoNB()
     var
@@ -1224,7 +1226,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Predicted: 88340/0.
+    // Code[20] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesCode20()
     var
@@ -1235,7 +1237,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Predicted: the base relation. Predicted: 79962/0.
+    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyABAB_AddsCode20()
     var
@@ -1246,7 +1248,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Predicted: 88340/0.
+    // Code[10] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesCode10()
     var
@@ -1257,7 +1259,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Predicted: the base relation. Predicted: 79962/0.
+    // Code[10] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyABAB_AddsCode10()
     var
@@ -1268,7 +1270,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Predicted: 88340/0.
+    // Code[2048] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesCode2048()
     var
@@ -1279,7 +1281,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Predicted: the base relation. Predicted: 79962/0.
+    // Code[2048] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyABAB_AddsCode2048()
     var
@@ -1290,7 +1292,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Predicted: 88340/0.
+    // Text[100] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam Target" (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesText100()
     var
@@ -1301,7 +1303,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Predicted: the base relation. Predicted: 79962/0.
+    // Text[100] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam Target" (this app). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyABAB_AddsText100()
     var
@@ -1312,7 +1314,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Predicted: 88340/0.
+    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam Target" where(F1 = const('A')) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesWhereConst()
     var
@@ -1323,7 +1325,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam Target" where(F1 = field(Grp)) (this app). Predicted: 88340/0.
+    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam Target" where(F1 = field(Grp)) (this app). Measured: 88340/0.
     [Test]
     procedure FieldTable_ModifyABAB_GivesWhereField()
     var
@@ -1334,7 +1336,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; modify() adds "MD RelFam Target" where(F1 = const('A')) (this app). Predicted: the base relation. Predicted: 79962/0.
+    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; modify() adds "MD RelFam Target" where(F1 = const('A')) (this app). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyABAB_AddsWhereConst()
     var
@@ -1345,7 +1347,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Predicted: 79966/0.
+    // Code[20] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesCode20()
     var
@@ -1356,7 +1358,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Predicted: the base relation. Predicted: 79962/0.
+    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyAAAB_AddsCode20()
     var
@@ -1367,7 +1369,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Predicted: 79966/0.
+    // Code[10] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesCode10()
     var
@@ -1378,7 +1380,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[10] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Predicted: the base relation. Predicted: 79962/0.
+    // Code[10] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyAAAB_AddsCode10()
     var
@@ -1389,7 +1391,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Predicted: 79966/0.
+    // Code[2048] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesCode2048()
     var
@@ -1400,7 +1402,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[2048] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Predicted: the base relation. Predicted: 79962/0.
+    // Code[2048] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyAAAB_AddsCode2048()
     var
@@ -1411,7 +1413,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Predicted: 79966/0.
+    // Text[100] of XApp A without a relation; this app's modify() gives TableRelation = "MD RelFam XA Other" (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesText100()
     var
@@ -1422,7 +1424,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Text[100] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Predicted: the base relation. Predicted: 79962/0.
+    // Text[100] of XApp A with TableRelation = "MD RelFam XA Target"; this app's modify() adds "MD RelFam XA Other" (XApp A). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyAAAB_AddsText100()
     var
@@ -1433,7 +1435,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam XA Other" where(F1 = const('A')) (XApp A). Predicted: 79966/0.
+    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam XA Other" where(F1 = const('A')) (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesWhereConst()
     var
@@ -1444,7 +1446,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam XA Other" where(F1 = field(Grp)) (XApp A). Predicted: 79966/0.
+    // Code[20] of XApp A without a relation; modify() gives TableRelation = "MD RelFam XA Other" where(F1 = field(Grp)) (XApp A). Measured: 79966/0.
     [Test]
     procedure FieldTable_ModifyAAAB_GivesWhereField()
     var
@@ -1455,7 +1457,7 @@ codeunit 88351 "MD RelFam Tests"
         Observer.Verify();
     end;
 
-    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; modify() adds "MD RelFam XA Other" where(F1 = const('A')) (XApp A). Predicted: the base relation. Predicted: 79962/0.
+    // Code[20] of XApp A with TableRelation = "MD RelFam XA Target"; modify() adds "MD RelFam XA Other" where(F1 = const('A')) (XApp A). Measured: 79962/0, the base relation.
     [Test]
     procedure FieldTable_ModifyAAAB_AddsWhereConst()
     var
